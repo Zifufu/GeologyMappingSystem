@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:esri="clr-namespace:Esri.ArcGISRuntime.Maui;assembly=Esri.ArcGISRuntime.Maui"
+             x:Class="GeologyMappingSystem.MainPage"
+             Title="地质填图系统">
+
+    <Grid RowDefinitions="*" ColumnDefinitions="80, *, 280">
+
+        <ScrollView Grid.Column="0" BackgroundColor="#2C3E50" Orientation="Vertical">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                </Grid.RowDefinitions>
+
+                <Label Text="工具栏" Grid.Row="0" TextColor="White" FontSize="16" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+
+                <Button Text="选择" Grid.Row="1" Style="{StaticResource ToolButton}" Clicked="OnSelectModeClicked" />
+                <Button Text="点" Grid.Row="2" Style="{StaticResource ToolButton}" Clicked="OnDrawPointModeClicked" />
+                <Button Text="线" Grid.Row="3" Style="{StaticResource ToolButton}" Clicked="OnDrawLineModeClicked" />
+                <Button Text="面" Grid.Row="4" Style="{StaticResource ToolButton}" Clicked="OnDrawPolygonModeClicked" />
+                <Button Text="路线" Grid.Row="5" Style="{StaticResource ToolButton}" Clicked="OnRouteModeClicked" />
+
+                <BoxView Grid.Row="6" HeightRequest="1" Color="#34495E" />
+
+                <Button Text="导入" Grid.Row="7" Style="{StaticResource ToolButton}" Clicked="OnImportClicked" />
+                <Button Text="导出" Grid.Row="8" Style="{StaticResource ToolButton}" Clicked="OnExportClicked" />
+
+                <BoxView Grid.Row="9" HeightRequest="1" Color="#34495E" />
+
+                <Button Text="搜索" Grid.Row="10" Style="{StaticResource ToolButton}" Clicked="OnSearchClicked" />
+
+                <BoxView Grid.Row="11" HeightRequest="1" Color="#34495E" />
+
+                <Button Text="保存" Grid.Row="12" Style="{StaticResource ToolButton}" Clicked="OnSaveClicked" />
+                <Button Text="删除" Grid.Row="13" Style="{StaticResource ToolButton}" Clicked="OnDeleteClicked" />
+                <Button Text="全部清除" Grid.Row="14" Style="{StaticResource ToolButton}" Clicked="OnClearAllClicked" />
+                <Button Text="图层" Grid.Row="15" Style="{StaticResource ToolButton}" Clicked="OnAddFeatureLayerClicked" />
+                <Button Text="WebMap" Grid.Row="16" Style="{StaticResource ToolButton}" Clicked="OnLoadWebMapClicked" />
+                <Button Text="3D" Grid.Row="17" Style="{StaticResource ToolButton}" Clicked="OnToggle3DModeClicked" />
+                <Button Text="重置" Grid.Row="18" Style="{StaticResource ToolButton}" Clicked="OnResetMapClicked" />
+            </Grid>
+        </ScrollView>
+
+        <Grid BackgroundColor="White" Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Entry x:Name="SearchEntry" Grid.Row="0" Placeholder="输入地址搜索..." Margin="10" Completed="OnSearchEntryCompleted" />
+            
+            <Grid Grid.Row="1">
+                <esri:MapView x:Name="MyMapView" />
+                <esri:SceneView x:Name="MySceneView" IsVisible="False" />
+            </Grid>
+        </Grid>
+
+        <Grid BackgroundColor="#ECF0F1" Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Text="属性信息" Grid.Row="0" FontSize="16" FontAttributes="Bold" Margin="10" />
+
+            <ScrollView Grid.Row="1">
+                <StackLayout x:Name="AttributePanel" Padding="10" />
+            </ScrollView>
+        </Grid>
+    </Grid>
+
+</ContentPage>
